@@ -1,0 +1,124 @@
+configuration {
+  display-drun: "Launch:";
+  display-run: "Exec:";
+  display-window: "Windows:";
+  drun-display-format: "{icon} {name}";
+  font: "JetBrainsMono Nerd Font Medium 10";
+  modes: [ window, run, drun ];
+  show-icons: true;
+  icon-theme: "Adwaita";
+}
+
+@theme "/dev/null"
+
+* {
+  bg: rgba(17, 17, 27, 0.4);
+  bg-alt: rgba(24, 24, 37, 0.4);
+  bg-selected: rgba(49, 50, 68, 0.4);
+
+  fg: #cdd6f4;
+  fg-alt: #6c7086;
+
+
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+window {
+  width: 50%;
+  height: 60%;
+  background-color: @bg;
+  border: 1;
+  border-radius: 10px;
+  border-color: @fg;
+}
+
+element {
+  padding: 8 12;
+  background-color: transparent;
+  text-color: @fg-alt;
+  margin: 0 2px 0 8px;
+  cursor: pointer;
+}
+
+element selected {
+  text-color: @fg;
+  background-color: @bg-selected;
+  border: 1;
+  border-color: @fg;
+  border-width: 1px;
+  border-radius: 6px;
+}
+
+element-text {
+  background-color: transparent;
+  text-color: inherit;
+  vertical-align: 0.5;
+  cursor: pointer;
+}
+
+element-icon {
+  size: 14px;
+  padding: 0 10px 0 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+prompt {
+  vertical-align: 0.5;
+  margin: 8px 0 8px 8px;
+  padding: 4px;
+  background-color: @bg;
+  text-color: @fg;
+  border: 1;
+  border-color: @fg;
+  border-radius: 5px;
+}
+
+entry {
+  padding: 6px;
+  placeholder: " Search...";
+  placeholder-color: @fg-alt;
+  cursor: text;
+  background-color: @bg;
+  text-color: @fg;
+  border: 1;
+  border-color: @fg;
+  border-radius: 6px;
+  margin: 8px 8px 8px 0;
+}
+
+textbox-prompt-colon {
+  vertical-align: 0.5;
+  margin: 4px;
+  expand: false;
+  str: "|";
+  background-color: @bg-alt;
+  text-color: @fg;
+}
+
+inputbar {
+  children: [prompt,textbox-prompt-colon, entry];
+  background-color: @bg-alt;
+}
+
+listview {
+  background-color: @bg-alt;
+  scrollbar: true;
+  columns: 1;
+  lines: 10;
+}
+
+scrollbar {
+  background-color: @bg;
+  handle-width: 2px;
+  handle-color: @fg;
+  margin: 2px;
+  handle-rounded-corners: true;
+  border-radius: 5px;
+}
+mainbox {
+  children: [inputbar, listview];
+  background-color: @bg;
+}
