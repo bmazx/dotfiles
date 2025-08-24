@@ -30,7 +30,8 @@
     },
     "hyprland/window": {
         "separate-outputs": true,
-    "format": "<span color='#b4befe'>  </span> {title}"
+        "format": "<span color='#b4befe'>  </span> {title}",
+        "tooltip": false
     },
     "idle_inhibitor": {
         "format": "{icon}",
@@ -120,7 +121,7 @@
         "format-wifi": "{signalStrength}%  ",
         "format-ethernet": "{ifname} ",
         "tooltip-format": "{ifname}",
-        "tooltip-format-wifi": "{ifname}: {signaldBm} dBm",
+        "tooltip-format-wifi": "{ifname}:{essid} | {signaldBm} dBm",
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "! ",
         "format-alt": "{ifname}"
