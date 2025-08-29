@@ -1,0 +1,54 @@
+;; --- Volume Slider ---
+(deflisten volval `tail -F ~/.config/eww/scripts/vol.txt`)
+(deflisten mute `tail -F ~/.config/eww/scripts/mute.txt`)
+(deflisten brightval `tail -F ~/.config/eww/scripts/brightness.txt`)
+
+(defwidget volume [?interact]
+    (box :class "${mute == "off" ? "vol-bg-mute" : "vol-bg"}" :orientation "h" :halign "center" :space-evenly false
+        (label
+            :class "${mute == "off" ? "vol-mute" : "vol-percent"}"
+            :text "${mute == "off" ? "" : (volval >= 66 ? " " : (volval > 33 ? " " : " "))}")
+        (scale :orientation "h" :active interact :width 200
+            :min 0 :max 100 :value volval
+            :onchange "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ {}% && bash ~/.config/eww/scripts/getvolume.sh")
+        (label :class "vol-percent" :text "${volval}%")
+    )
+)
+
+(defwindow volslider
+    :monitor 0
+    :geometry (geometry
+        :x "0"
+        :y "20px"
+        :width "20%"
+        :height "30px"
+        :anchor "top center")
+    :stacking "fg"
+    :namespace "eww-volslider"
+    (volume :interact false)
+)
+
+;; --- Brightess Slider ---
+(defwidget brightness [?interact]
+    (box :class "brightness-bg" :orientation "h" :halign "center" :space-evenly false
+        (label
+            :text "${brightval < 10 ? " " : (brightval < 23 ? " " : (brightval < 33 ? " " : (brightval < 44 ? " " : (brightval < 53 ? " " : (brightval < 65 ? " " : (brightval < 76 ? " " : (brightval < 87 ? " " : " ")))))))}")
+        (scale :orientation "h" :active interact :width 200
+            :min 0 :max 100 :value brightval
+            :onchange 'brightnessctl s $(echo "{}/100 * $(brightnessctl m)" | bc -l) && bash ~/.config/eww/scripts/getbrightness.sh')
+        (label :class "vol-percent" :text "${brightval}%")
+    )
+)
+
+(defwindow brightslider
+    :monitor 0
+    :geometry (geometry
+        :x "0"
+        :y "50px"
+        :width "20%"
+        :height "30px"
+        :anchor "top center")
+    :stacking "fg"
+    :namespace "eww-brightness"
+    (brightness :interact false)
+)

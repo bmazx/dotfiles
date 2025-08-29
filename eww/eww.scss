@@ -1,0 +1,61 @@
+* {
+  all: unset;
+  font-family: "JetBrains Mono Nerd Font", monospace;
+}
+
+$fg: rgb(205, 214, 244);
+$bg: rgba(49, 50, 68, 0.8);
+$muteRed: rgb(243, 139, 168);
+$scale: rgba(180, 190, 254, 0.8);
+$scale-background: rgba(24, 24, 37, 0.8);
+$scale-mute: rgba(108, 112, 134, 0.8);
+
+.vol-bg, .brightness-bg {
+  background-color: $bg;
+  border-color: $fg;
+  border-radius: 20px;
+  border-width: 1px;
+  border-style: solid;
+  padding: 0 15px;
+}
+
+.vol-bg scale trough highlight {
+  background-color: $scale;
+  border-radius: 10px;
+}
+
+.vol-bg scale trough {
+  background-color: $scale-background;
+  border-radius: 10px;
+  min-height: 4px;
+  min-width: 100px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.vol-bg-mute scale trough highlight {
+  background-color: $scale-mute;
+  border-radius: 10px;
+}
+
+.vol-percent {
+  color: $fg;
+}
+
+.vol-mute {
+  color: $muteRed;
+}
+
+.brightness-bg scale trough highlight {
+  background-color: $scale;
+  border-radius: 10px;
+}
+
+.brightness-bg scale trough {
+  background-color: $scale-background;
+  border-radius: 10px;
+  min-height: 4px;
+  min-width: 100px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
