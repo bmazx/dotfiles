@@ -1,5 +1,6 @@
 * {
   all: unset;
+  // background-color: rgba(255,255,255,0.1);
   font-family: "JetBrains Mono Nerd Font", monospace;
 }
 
@@ -58,4 +59,95 @@ $scale-mute: rgba(108, 112, 134, 0.8);
   min-width: 100px;
   margin-left: 10px;
   margin-right: 10px;
+}
+
+.pmenu {
+  background-color: rgba(17, 17, 27, 0.8);
+  border-color: #b4befe;
+  border-radius: 10px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.pm-overlay-top {
+  margin: 10px 5px;
+  margin-bottom: 0px;
+}
+
+.pm-overlay-bottom {
+  margin: 10px 5px;
+  margin-bottom: 10px;
+}
+
+.pm-button {
+  background-color: rgba(49, 50, 68, 0.6);
+  color: $fg;
+  border-style: solid;
+  border-radius: 10px;
+  border-width: 1px;
+  border-color: #b4befe;
+  margin: 0 5px;
+  transition-duration: 0.2s;
+  padding: 10px 30px;
+  min-width: 100px;
+}
+
+.pm-button:hover {
+  background-color: rgba(88, 91, 112, 0.6);
+}
+
+.pm-button:active {
+  background-color: rgba(180, 190, 254, 0.6);
+  transition-duration: 0;
+}
+
+.pm-sliders {
+  margin-top: 10px;
+}
+
+.pm-sliders scale trough highlight {
+  background-color: $scale;
+  border-radius: 10px;
+}
+
+.pm-sliders scale trough {
+  background-color: rgba(49, 50, 68, 0.6);
+  border-radius: 10px;
+  min-height: 8px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.pm-apps {
+  margin-top: 10px;
+}
+
+.pm-app-button {
+  background-color: rgba(49, 50, 68, 0.6);
+  color: $fg;
+  margin: 0 5px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  transition-duration: 0.2s;
+
+  padding-right: 2px;
+}
+
+.pm-app-button:hover {
+  background-color: rgba(88, 91, 112, 0.6);
+}
+
+.pm-app-button:active {
+  background-color: rgba(180, 190, 254, 0.6);
+  transition-duration: 0;
+}
+
+.activate-linux {
+  font-family: Arial;
+  color: rgba(128, 128, 128, 0.5);
+
+  &.background {
+    background: none;
+  }
 }

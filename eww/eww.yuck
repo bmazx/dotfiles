@@ -1,3 +1,6 @@
+(defvar term "kitty")
+(defvar file "dolphin")
+
 ;; --- Volume Slider ---
 (deflisten volval `tail -F ~/.config/eww/scripts/vol.txt`)
 (deflisten mute `tail -F ~/.config/eww/scripts/mute.txt`)
@@ -52,3 +55,67 @@
     :namespace "eww-brightness"
     (brightness :interact false)
 )
+
+;; --- Power menu ---
+(defwidget powermenu []
+    (box :class "pmenu" :orientation "v" :halign "center" :space-evenly false
+        (box :class "pm-overlay-top" :orientation "h" :halign "center" :space-evenly false
+            (button :class "pm-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && poweroff" " Poweroff")
+            (button :class "pm-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && reboot" " Reboot")
+        )
+        (box :class "pm-overlay-bottom" :orientation "h" :halign "center" :space-evenly false
+            (button :class "pm-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && hyprctl dispatch exit" " Logout")
+            (button :class "pm-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && systemctl suspend" "  Suspend")
+        )
+        (box :class "pm-sliders" :orientation "h" :halign "center" :space-evenly false
+            (label
+                :class "vol-percent"
+                :text "${volval >= 66 ? " " : (volval > 33 ? " " : " ")}")
+            (scale :orientation "h" :active true :width 250
+                :min 0 :max 100 :value volval
+                :onchange "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ {}% && bash ~/.config/eww/scripts/getvolume.sh")
+        )
+        (box :class "pm-sliders" :orientation "h" :halign "center" :space-evenly false
+            (label
+                :text "${brightval < 10 ? " " : (brightval < 23 ? " " : (brightval < 33 ? " " : (brightval < 44 ? " " : (brightval < 53 ? " " : (brightval < 65 ? " " : (brightval < 76 ? " " : (brightval < 87 ? " " : " ")))))))}")
+            (scale :orientation "h" :active true :width 250
+                :min 0 :max 100 :value brightval
+                :onchange 'brightnessctl s $(echo "{}/100 * $(brightnessctl m)" | bc -l) && bash ~/.config/eww/scripts/getbrightness.sh')
+        )
+        (box :class "pm-apps" :orientation "h" :halign "center" :space-evenly true
+            (button :class "pm-app-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && hyprctl dispatch exec ${term}" "")
+            (button :class "pm-app-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && rofi -show drun &" "")
+            (button :class "pm-app-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && hyprctl dispatch exec ${file}" "")
+            (button :class "pm-app-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && hyprctl dispatch exec ${term} bluetui" "")
+            (button :class "pm-app-button" :onclick "bash ~/.config/eww/popups/powermenupopup.sh && swaync-client -t -sw" "")
+        )
+    )
+)
+
+(defwindow powermenu
+    :monitor 0
+    :geometry (geometry
+        :x "0"
+        :y "0"
+        :width "25%"
+        :height "26%"
+        :anchor "left top")
+    :stacking "fg"
+    :namespace "eww-powermenu"
+    (powermenu)
+)
+
+;; --- Activate linux ---
+(defwidget activate-linux []
+  (box
+    :orientation "v"
+    :halign "start"
+    :valign "start"
+    (label :xalign 0 :markup "<span font_size=\"large\">Activate Linux</span>")
+    (label :xalign 0 :text "Go to Settings to activate Linux")))
+
+(defwindow activate-linux
+  :monitor 0
+  :stacking "fg"
+  :geometry (geometry :x "8px" :y "62px" :width "350px" :anchor "bottom right")
+  (activate-linux))
