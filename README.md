@@ -1,4 +1,5 @@
 # dotfiles
 collection of dotfiles of my linux setup
 
-![sshot](screenshot.png)
+### Aug 2025
+![sshot](.github/screenshot.png)
