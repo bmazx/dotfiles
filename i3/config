@@ -113,7 +113,7 @@ bindsym $mod+x layout toggle split
 bindsym $mod+v floating toggle
 
 # change focus between tiling / floating windows
-bindsym $mod+space focus mode_toggle
+bindsym $mod+shift+space focus mode_toggle
 
 # focus the parent container
 bindsym $mod+p focus parent
@@ -195,5 +195,9 @@ bindsym $mod+t mode "resize"
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 bar {
+        colors {
+                background #1d1d1d
+        }
+        position top
         status_command i3status
 }
